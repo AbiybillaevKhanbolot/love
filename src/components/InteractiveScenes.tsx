@@ -112,10 +112,10 @@ function EnvelopeScene({ onCelebrate }: { onCelebrate?: () => void }) {
               className="space-y-2"
             >
               <p className="font-display text-2xl font-bold text-rose-950">
-                Школьная записка для тебя
+                То самое сообщение в личку
               </p>
               <p className="text-sm text-rose-700">
-                Нажми на сердечко, чтобы распечатать письмо
+                Нажми на сердечко, чтобы прочитать с чего всё пошло
               </p>
             </motion.div>
           ) : (
@@ -127,10 +127,10 @@ function EnvelopeScene({ onCelebrate }: { onCelebrate?: () => void }) {
               className="space-y-3 text-left bg-rose-50/70 rounded-xl p-4 border border-rose-100"
             >
               <p className="font-display text-xl italic font-semibold text-rose-900">
-                «Моей самой красивой Перизат...»
+                «Перизат, прости меня, пожалуйста...»
               </p>
               <p className="text-sm text-rose-900/85 leading-relaxed">
-                Я никогда не говорил тебе тогда вслух, как сильно замирало моё сердце каждый раз, когда ты проходила мимо. Я люблю тебя с тех самых школьных дней — и с каждым годом всё сильнее.
+                Тогда в общей группе во время карантина я случайно, сам того не зная, обидел тебя и написал лично, чтобы попросить прощения. Я и не думал, что после этих слов мы так близко познакомимся и я полюблю тебя всем сердцем.
               </p>
               <p className="text-xs font-semibold text-rose-700 text-right">
                 — Твой Ханболот

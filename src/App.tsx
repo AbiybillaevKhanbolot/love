@@ -8,18 +8,17 @@ import {
   RotateCcw,
   Volume2,
   VolumeX,
-  QrCode,
 } from 'lucide-react';
 import { STORY_CHAPTERS } from './data/chapters';
 import { FloatingAtmosphere } from './components/FloatingAtmosphere';
-import { QrGate } from './components/QrGate';
+import { WelcomeGate } from './components/WelcomeGate';
 import { ChapterVisual } from './components/InteractiveScenes';
 import { soundEngine } from './utils/sound';
 
 const COUPLE_REAL_PHOTO = `${import.meta.env.BASE_URL}assets/aistudio/5242240376750416978_a7593e0f.jpg`;
 
 const TOP_MILESTONES = [
-  { label: 'Школа', index: 0, finale: false },
+  { label: 'Знакомство', index: 0, finale: false },
   { label: 'Выпускной', index: 2, finale: false },
   { label: 'Примирение', index: 4, finale: false },
   { label: 'Расстояние', index: 6, finale: false },
@@ -56,11 +55,7 @@ function fireRomanticConfetti(intense = false) {
 }
 
 export default function App() {
-  const [unlocked, setUnlocked] = useState<boolean>(() => {
-    if (typeof window === 'undefined') return false;
-    const params = new URLSearchParams(window.location.search);
-    return params.get('unlock') === 'love' || window.location.hash === '#story';
-  });
+  const [entered, setEntered] = useState<boolean>(false);
 
   const [chapterIndex, setChapterIndex] = useState<number>(0);
   const [musicOn, setMusicOn] = useState<boolean>(false);
@@ -80,29 +75,19 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
-  const handleUnlock = useCallback(() => {
-    setUnlocked(true);
+  const handleEnter = useCallback(() => {
+    setEntered(true);
     setChapterIndex(0);
     setFinaleCelebrated(false);
-    if (typeof window !== 'undefined') {
-      const url = new URL(window.location.href);
-      url.searchParams.set('unlock', 'love');
-      window.history.replaceState({}, '', url.toString());
-    }
     void soundEngine.startMusic();
     soundEngine.playSparkleChime();
     fireRomanticConfetti(true);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
-  const handleBackToQr = () => {
-    setUnlocked(false);
+  const handleBackToWelcome = () => {
+    setEntered(false);
     setFinaleCelebrated(false);
-    if (typeof window !== 'undefined') {
-      const url = new URL(window.location.href);
-      url.searchParams.delete('unlock');
-      url.hash = '';
-      window.history.replaceState({}, '', url.toString());
-    }
   };
 
   const handleToggleMusic = () => {
@@ -110,7 +95,7 @@ export default function App() {
   };
 
   const goNext = useCallback(() => {
-    if (!unlocked) return;
+    if (!entered) return;
     if (!soundEngine.isMusicPlaying()) {
       void soundEngine.startMusic();
     }
@@ -126,10 +111,10 @@ export default function App() {
       fireRomanticConfetti(false);
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, [chapterIndex, finaleCelebrated, isLastChapter, openFinale, unlocked]);
+  }, [chapterIndex, entered, finaleCelebrated, isLastChapter, openFinale]);
 
   const goPrev = useCallback(() => {
-    if (!unlocked) return;
+    if (!entered) return;
     if (finaleCelebrated) {
       setFinaleCelebrated(false);
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -139,7 +124,7 @@ export default function App() {
       setChapterIndex((i) => i - 1);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
-  }, [chapterIndex, finaleCelebrated, unlocked]);
+  }, [chapterIndex, entered, finaleCelebrated]);
 
   const handleTouchStart = (e: TouchEvent<HTMLElement>) => {
     const touch = e.changedTouches[0];
@@ -173,61 +158,34 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    if (!unlocked) return;
-    let cancelled = false;
-    let cleanupListeners: (() => void) | null = null;
-
-    const tryAutoplay = async () => {
-      const started = await soundEngine.startMusic();
-      if (!started && !cancelled) {
-        const resumeOnGesture = () => {
-          void soundEngine.startMusic();
-          cleanupListeners?.();
-        };
-        window.addEventListener('pointerdown', resumeOnGesture);
-        window.addEventListener('keydown', resumeOnGesture);
-        cleanupListeners = () => {
-          window.removeEventListener('pointerdown', resumeOnGesture);
-          window.removeEventListener('keydown', resumeOnGesture);
-        };
-      }
-    };
-    void tryAutoplay();
-    return () => {
-      cancelled = true;
-      cleanupListeners?.();
-    };
-  }, [unlocked]);
-
-  useEffect(() => {
-    if (!unlocked) return;
+    if (!entered) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'ArrowRight') goNext();
       if (e.key === 'ArrowLeft') goPrev();
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [goNext, goPrev, unlocked]);
+  }, [entered, goNext, goPrev]);
 
-  const atmosphereColors = unlocked
+  const atmosphereColors = entered
     ? currentChapter.palette.heartColors
     : ['#E11D48', '#FB7185', '#EC4899', '#F59E0B'];
 
   return (
     <div
       className={`relative min-h-screen bg-gradient-to-br transition-colors duration-700 ${
-        unlocked
+        entered
           ? currentChapter.palette.bgGradient
           : 'from-[#FFF0F5] via-[#FFF9FB] to-[#FFE4EC]'
       }`}
     >
       <FloatingAtmosphere
         colors={atmosphereColors}
-        intensity={finaleCelebrated || !unlocked ? 'celebration' : 'calm'}
+        intensity={finaleCelebrated || !entered ? 'celebration' : 'calm'}
       />
 
-      {!unlocked ? (
-        <QrGate onUnlock={handleUnlock} />
+      {!entered ? (
+        <WelcomeGate onEnter={handleEnter} />
       ) : (
         <div className="relative z-10 min-h-screen flex flex-col">
           {/* 3-Zone Top Bar */}
@@ -235,7 +193,7 @@ export default function App() {
             {/* Zone 1: Brand mark */}
             <button
               type="button"
-              onClick={handleBackToQr}
+              onClick={handleBackToWelcome}
               className="font-display text-xl sm:text-2xl font-bold tracking-tight text-rose-950 whitespace-nowrap shrink-0 cursor-pointer hover:text-rose-700 transition-colors min-h-[40px] flex items-center"
             >
               Ханболот & Перизат
@@ -411,7 +369,7 @@ export default function App() {
                       Пусть этот маленький сюрприз всегда напоминает тебе: что бы ни случилось, какие бы километры или споры ни вставали на пути, сердце твоего Ханболота принадлежит только тебе, Перизат. Скоро мы будем вместе навсегда.
                     </p>
 
-                    <div className="flex flex-col sm:flex-row lg:flex-wrap items-stretch sm:items-center justify-center lg:justify-start gap-3 pt-2">
+                    <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-3 pt-2">
                       <button
                         type="button"
                         onClick={() => fireRomanticConfetti(true)}
@@ -421,28 +379,17 @@ export default function App() {
                         <span>Ещё больше сердечек!</span>
                       </button>
 
-                      <div className="grid grid-cols-2 sm:flex items-center gap-3">
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setFinaleCelebrated(false);
-                            setChapterIndex(0);
-                          }}
-                          className="inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-900 font-semibold text-sm transition-colors cursor-pointer whitespace-nowrap min-h-[48px]"
-                        >
-                          <RotateCcw className="w-4 h-4" />
-                          <span>Сначала</span>
-                        </button>
-
-                        <button
-                          type="button"
-                          onClick={handleBackToQr}
-                          className="inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-2xl bg-white hover:bg-rose-50 text-rose-800 border border-rose-200 font-medium text-sm transition-colors cursor-pointer whitespace-nowrap min-h-[48px]"
-                        >
-                          <QrCode className="w-4 h-4" />
-                          <span>К QR-коду</span>
-                        </button>
-                      </div>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setFinaleCelebrated(false);
+                          setChapterIndex(0);
+                        }}
+                        className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-900 font-semibold text-sm transition-colors cursor-pointer whitespace-nowrap min-h-[48px]"
+                      >
+                        <RotateCcw className="w-4 h-4" />
+                        <span>Перечитать с 1 главы</span>
+                      </button>
                     </div>
                   </div>
                 </motion.section>
