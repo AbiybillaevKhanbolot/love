@@ -1,0 +1,6 @@
+{
+  "name": "Наша История Любви",
+  "description": "Интерактивный романтический сюрприз с QR-кодом: история нашей любви от школьной скамьи и выпускного через расстояния к мечте о семье.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
