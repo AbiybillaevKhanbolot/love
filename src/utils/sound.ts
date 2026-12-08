@@ -1,6 +1,6 @@
 // Romantic audio engine powered by the couple's uploaded soundtrack + soft UI chimes.
 
-const SOUNDTRACK_SRC = '/assets/aistudio/Aga_-_Tonight_5fd2e151.mp3';
+const SOUNDTRACK_SRC = `${import.meta.env.BASE_URL}assets/aistudio/Aga_-_Tonight_5fd2e151.mp3`;
 
 class RomanticSoundEngine {
   private ctx: AudioContext | null = null;

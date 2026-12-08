@@ -16,7 +16,7 @@ import { QrGate } from './components/QrGate';
 import { ChapterVisual } from './components/InteractiveScenes';
 import { soundEngine } from './utils/sound';
 
-const COUPLE_REAL_PHOTO = '/assets/aistudio/5242240376750416978_a7593e0f.jpg';
+const COUPLE_REAL_PHOTO = `${import.meta.env.BASE_URL}assets/aistudio/5242240376750416978_a7593e0f.jpg`;
 
 const TOP_MILESTONES = [
   { label: 'Школа', index: 0, finale: false },

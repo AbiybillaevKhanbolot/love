@@ -1,3 +1,10 @@
+import schoolSpringImg from '../assets/images/couple_school_spring_1796725083880.jpg';
+import graduationSunsetImg from '../assets/images/couple_graduation_sunset_clean_1796725901496.jpg';
+import rainReconciliationImg from '../assets/images/couple_rain_reconciliation_clean_1796725903270.jpg';
+import distanceTwilightImg from '../assets/images/couple_distance_twilight_1796725085670.jpg';
+import handsFlowersImg from '../assets/images/couple_hands_flowers_1796725086353.jpg';
+import weddingDreamImg from '../assets/images/couple_wedding_dream_clean_1796725902485.jpg';
+
 export type VisualType =
   | 'photo'
   | 'envelope'
@@ -45,7 +52,7 @@ export const STORY_CHAPTERS: StoryChapter[] = [
     loveDeclaration: 'Я люблю тебя, Перизат, с той самой первой школьной весны — искренне, глубоко и без оглядки.',
     buttonLabel: 'Дальше',
     visualType: 'photo',
-    imageSrc: '/src/assets/images/couple_school_spring_1796725083880.jpg',
+    imageSrc: schoolSpringImg,
     imageAlt: 'Покрытая девушка и парень со спины идут по цветущему школьному двору под сакурой',
     palette: {
       bgGradient: 'from-[#FFF1F5] via-[#FFF8FA] to-[#FFE8EE]',
@@ -93,7 +100,7 @@ export const STORY_CHAPTERS: StoryChapter[] = [
     loveDeclaration: 'Я люблю тебя за каждый пройденный шаг и горжусь тем, как мы выросли вместе.',
     buttonLabel: 'Дальше',
     visualType: 'photo',
-    imageSrc: '/src/assets/images/couple_graduation_sunset_clean_1796725901496.jpg',
+    imageSrc: graduationSunsetImg,
     imageAlt: 'Покрытая девушка с букетом роз и парень без бороды со спины встречают выпускной закат',
     palette: {
       bgGradient: 'from-[#ECFDF5] via-[#FFFDF7] to-[#FFEFE6]',
@@ -141,7 +148,7 @@ export const STORY_CHAPTERS: StoryChapter[] = [
     loveDeclaration: 'Я люблю тебя вновь и вновь — сколько бы раз судьба ни проверяла нас на прочность.',
     buttonLabel: 'Дальше',
     visualType: 'photo',
-    imageSrc: '/src/assets/images/couple_rain_reconciliation_clean_1796725903270.jpg',
+    imageSrc: rainReconciliationImg,
     imageAlt: 'Влюблённая пара со спины под прозрачным зонтом в цветущем саду после дождя',
     palette: {
       bgGradient: 'from-[#F3E8FF] via-[#FFF8FB] to-[#E0F2FE]',
@@ -189,7 +196,7 @@ export const STORY_CHAPTERS: StoryChapter[] = [
     loveDeclaration: 'Я люблю тебя сквозь любые расстояния — ни один километр не сможет остудить мои чувства.',
     buttonLabel: 'Дальше',
     visualType: 'photo',
-    imageSrc: '/src/assets/images/couple_distance_twilight_1796725085670.jpg',
+    imageSrc: distanceTwilightImg,
     imageAlt: 'Покрытая девушка со спины на цветочном балконе смотрит на звёздное небо и луну',
     palette: {
       bgGradient: 'from-[#FDF2F8] via-[#F5F3FF] to-[#EEF2FF]',
@@ -237,7 +244,7 @@ export const STORY_CHAPTERS: StoryChapter[] = [
     loveDeclaration: 'Я люблю тебя больше, чем можно вместить в любые стихи и письма на этой земле.',
     buttonLabel: 'Дальше',
     visualType: 'photo',
-    imageSrc: '/src/assets/images/couple_hands_flowers_1796725086353.jpg',
+    imageSrc: handsFlowersImg,
     imageAlt: 'Крупный план без лиц: парень нежно держит руки покрытой девушки среди ярких пионов и роз',
     palette: {
       bgGradient: 'from-[#FFF7ED] via-[#FFF5F7] to-[#FFE4E6]',
@@ -285,7 +292,7 @@ export const STORY_CHAPTERS: StoryChapter[] = [
     loveDeclaration: 'Я люблю тебя бесконечно, Перизат. Ты — моя единственная, моя судьба и моя будущая жена. Твой Ханболот.',
     buttonLabel: 'Праздновать нашу любовь',
     visualType: 'photo',
-    imageSrc: '/src/assets/images/couple_wedding_dream_clean_1796725902485.jpg',
+    imageSrc: weddingDreamImg,
     imageAlt: 'Жених и покрытая невеста со спины держатся за руки под цветочной аркой из роз на закате',
     imageFocalClass: 'object-center',
     palette: {

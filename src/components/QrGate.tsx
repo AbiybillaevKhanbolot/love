@@ -14,6 +14,9 @@ export function QrGate({ onUnlock }: QrGateProps) {
   const unlockUrl = useMemo(() => {
     if (typeof window === 'undefined') return 'https://love-story.app/?unlock=love';
     const url = new URL(window.location.href);
+    if (!url.pathname.endsWith('/') && !url.pathname.endsWith('.html')) {
+      url.pathname = `${url.pathname}/`;
+    }
     url.searchParams.set('unlock', 'love');
     url.hash = '';
     return url.toString();
